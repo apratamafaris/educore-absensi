@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCore — Portal Jager OSIS</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #d2d2d7;
+      --primary: #0071e3;
+      --primary-hover: #005bb5;
+      --success: #1e8e3e;
+      --success-bg: #e6f4ea;
+      --warning: #b06000;
+      --warning-bg: #fef7e0;
+      --danger: #d93025;
+      --danger-bg: #fce8e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .role-pill {
+      background: #1d1d1f;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .clock-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .clock-box select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      background: var(--surface);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 0 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    #reader {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px dashed var(--border);
+      background: var(--bg);
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .check-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--danger);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .student-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .today-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .today-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .mini-stat .lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mini-stat .val {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--bg);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="role-pill">Jager OSIS</span>
+      <div>
+        <h1>EduCore — Piket Gerbang</h1>
+        <span id="todayDateDisplay">Memuat tanggal hari ini...</span>
+      </div>
+    </div>
+    <div class="clock-box">
+      <strong id="liveClock">06:45:12</strong>
+      <select id="timeMode" onchange="updateClock()">
+        <option value="sim-ontime">Simulasi: 06:45 Tepat Waktu</option>
+        <option value="sim-late">Simulasi: 07:15 Terlambat</option>
+        <option value="realtime">Waktu Real-Time Perangkat</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid-2">
+    <!-- KIRI: SCANNER QR LANYARD -->
+    <div class="card">
+      <div class="card-title">Pemindai QR Lanyard Siswa</div>
+
+      <div class="form-group">
+        <label for="petugasOsis">Petugas Piket Jager OSIS Bertugas</label>
+        <select id="petugasOsis">
+          <option value="Faris Alghazi Pratama (XII TKJ 1)">Faris Alghazi Pratama — XII TKJ 1</option>
+          <option value="Ocktavian Tri Fachrozan (XII TKJ 1)">Ocktavian Tri Fachrozan — XII TKJ 1</option>
+        </select>
+      </div>
+
+      <div id="reader">Kamera belum aktif. Klik tombol di bawah untuk memindai kartu QR lanyard siswa.</div>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+        <button class="btn btn-primary" onclick="startScanner()">Aktifkan Kamera</button>
+        <button class="btn btn-outline" onclick="stopScanner()">Matikan Kamera</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label for="manualNis">Input Manual NIS / Tombol Simulasi Cepat</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="manualNis" placeholder="Masukkan NIS siswa, misal: 242510062" />
+          <button class="btn btn-outline" onclick="lookupManual()">Cari</button>
+        </div>
+        <div class="quick-pills" id="quickSimPills"></div>
+      </div>
+    </div>
+
+    <!-- KANAN: FORM PELANGGARAN JAGER -->
+    <div class="card">
+      <div class="card-title">
+        <span>Hasil Scan &amp; Pencatatan Pelanggaran</span>
+        <span id="scanStatusBadge" class="badge badge-warning">Menunggu Scan</span>
+      </div>
+
+      <div id="activeStudentBox" class="student-preview">
+        <p style="font-size: 13px; color: var(--muted);">Pindai kartu QR lanyard siswa atau pilih tombol simulasi cepat di sebelah kiri.</p>
+      </div>
+
+      <div class="form-group">
+        <label>Checklist Pelanggaran Tata Tertib Gerbang</label>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" name="pelanggaran" value="Tidak memakai helm di area parkir" /> Tidak memakai helm di area parkir sekolah</label>
+          <label class="check-item"><input type="checkbox" name="pelanggaran" value="Seragam tidak sesuai jadwal" /> Seragam tidak sesuai jadwal hari ini</label>
+          <label class="check-item"><input type="checkbox" name="pelanggaran" value="Sepatu tidak sesuai aturan" /> Sepatu tidak sesuai aturan sekolah</label>
+          <label class="check-item"><input type="checkbox" name="pelanggaran" value="Make up berlebihan" /> Memakai make up berlebihan</label>
+          <label class="check-item"><input type="checkbox" name="pelanggaran" value="Atribut tidak lengkap" /> Atribut tidak lengkap (dasi, sabuk, atau topi)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="catatanTambahan">Catatan Tambahan Petugas OSIS</label>
+        <input type="text" id="catatanTambahan" placeholder="Contoh: Diberi teguran lisan di gerbang" />
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;" onclick="submitGateRecord()">Simpan Absensi &amp; Laporan Jager</button>
+    </div>
+  </div>
+
+  <!-- BAWAH: REKAP KHUSUS HARI INI SAJA -->
+  <div class="card">
+    <div class="card-title">
+      <div>
+        <span>Rekapitulasi Piket Jager — Hari Ini</span>
+        <span style="display:block; font-size:12px; font-weight:400; color:var(--muted);">Akses petugas OSIS dibatasi hanya untuk data kehadiran dan pelanggaran hari ini.</span>
+      </div>
+      <span class="badge badge-neutral" id="todayFilterTag">Tanggal: -</span>
+    </div>
+
+    <div class="today-stats">
+      <div class="mini-stat">
+        <div class="lbl">Tercatat Hari Ini</div>
+        <div class="val" id="todayTotal">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="lbl">Tepat Waktu</div>
+        <div class="val" style="color: var(--success);" id="todayOntime">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="lbl">Terlambat (&gt; 07:00)</div>
+        <div class="val" style="color: var(--warning);" id="todayLate">0</div>
+      </div>
+      <div class="mini-stat">
+        <div class="lbl">Pelanggaran Hari Ini</div>
+        <div class="val" style="color: var(--danger);" id="todayViolation">0</div>
+      </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Jam Masuk</th>
+            <th>NIS &amp; Nama Siswa</th>
+            <th>Status Kehadiran</th>
+            <th>Temuan Pelanggaran Jager</th>
+            <th>Petugas Piket</th>
+          </tr>
+        </thead>
+        <tbody id="todayTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+  const DEFAULT_STUDENTS = [
+    { nis: "242510062", nama: "Faris Alghazi Pratama", kelas: "XII TKJ 1" },
+    { nis: "242510073", nama: "Ocktavian Tri Fachrozan", kelas: "XII TKJ 1" }
+  ];
+
+  function getTodayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatIndoDate(isoStr) {
+    const [y, m, d] = isoStr.split("-");
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+  }
+
+  function initStorage() {
+    if (!localStorage.getItem("educore_students")) {
+      localStorage.setItem("educore_students", JSON.stringify(DEFAULT_STUDENTS));
+    }
+    if (!localStorage.getItem("educore_logs")) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+
+      const twoDaysAgo = new Date();
+      twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+      const tStr = `${twoDaysAgo.getFullYear()}-${String(twoDaysAgo.getMonth() + 1).padStart(2, "0")}-${String(twoDaysAgo.getDate()).padStart(2, "0")}`;
+
+      const seedHistory = [
+        {
+          id: 1001,
+          tanggal: yStr,
+          waktu: "07:12:05",
+          nis: "242510073",
+          nama: "Ocktavian Tri Fachrozan",
+          kelas: "XII TKJ 1",
+          statusMasuk: "Terlambat",
+          pelanggaran: ["Terlambat masuk gerbang", "Tidak memakai helm di area parkir"],
+          catatan: "Motor diparkir tanpa helm",
+          petugas: "Faris Alghazi Pratama (XII TKJ 1)"
+        },
+        {
+          id: 1002,
+          tanggal: tStr,
+          waktu: "06:48:20",
+          nis: "242510062",
+          nama: "Faris Alghazi Pratama",
+          kelas: "XII TKJ 1",
+          statusMasuk: "Hadir",
+          pelanggaran: ["Atribut tidak lengkap"],
+          catatan: "Tidak memakai dasi saat apel pagi",
+          petugas: "Ocktavian Tri Fachrozan (XII TKJ 1)"
+        }
+      ];
+      localStorage.setItem("educore_logs", JSON.stringify(seedHistory));
+    }
+  }
+
+  initStorage();
+
+  let students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+  let logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+  let selectedStudent = null;
+  let html5QrCode = null;
+
+  function syncFromStorage() {
+    students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+    logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+    renderQuickPills();
+    renderTodayRekap();
+  }
+
+  window.addEventListener("storage", syncFromStorage);
+
+  function getCurrentTimeString() {
+    const mode = document.getElementById("timeMode").value;
+    if (mode === "sim-ontime") return "06:45:12";
+    if (mode === "sim-late") return "07:15:30";
+    const now = new Date();
+    return now.toTimeString().split(" ")[0];
+  }
+
+  function isLateTime(timeStr) {
+    return timeStr > "07:00:00";
+  }
+
+  function updateClock() {
+    document.getElementById("liveClock").textContent = getCurrentTimeString();
+    const todayIso = getTodayISO();
+    document.getElementById("todayDateDisplay").textContent = "Jadwal Aktif: " + formatIndoDate(todayIso);
+    document.getElementById("todayFilterTag").textContent = "Tanggal: " + formatIndoDate(todayIso);
+
+    if (selectedStudent) {
+      selectStudentForGate(selectedStudent.nis);
+    }
+  }
+
+  setInterval(() => {
+    if (document.getElementById("timeMode").value === "realtime") {
+      updateClock();
+    }
+  }, 1000);
+
+  function renderQuickPills() {
+    const container = document.getElementById("quickSimPills");
+    container.innerHTML = students.map(s =>
+      `<button class="btn btn-outline btn-sm" onclick="selectStudentForGate('${s.nis}')">Scan: ${s.nama.split(" ")[0]}</button>`
+    ).join("");
+  }
+
+  function lookupManual() {
+    const nis = document.getElementById("manualNis").value.trim();
+    if (!nis) return alert("Masukkan NIS siswa terlebih dahulu.");
+    selectStudentForGate(nis);
+  }
+
+  function selectStudentForGate(nis) {
+    students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+    const found = students.find(s => s.nis === nis);
+    if (!found) {
+      alert("NIS " + nis + " belum terdaftar di database operator sekolah.");
+      return;
+    }
+
+    selectedStudent = found;
+    const waktu = getCurrentTimeString();
+    const terlambat = isLateTime(waktu);
+
+    const badge = document.getElementById("scanStatusBadge");
+    badge.className = terlambat ? "badge badge-warning" : "badge badge-success";
+    badge.textContent = terlambat ? "Terdeteksi Terlambat" : "Tepat Waktu";
+
+    document.getElementById("activeStudentBox").innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="font-size:15px;">${found.nama}</strong>
+          <div style="font-size:13px; color:var(--muted);">NIS: ${found.nis} • Kelas: ${found.kelas}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px; color:var(--muted);">Jam Masuk</div>
+          <strong>${waktu} WIB</strong>
+        </div>
+      </div>
+    `;
+  }
+
+  function submitGateRecord() {
+    if (!selectedStudent) {
+      alert("Pindai kartu QR siswa atau pilih tombol simulasi terlebih dahulu.");
+      return;
+    }
+
+    const todayIso = getTodayISO();
+    const waktu = getCurrentTimeString();
+    const terlambat = isLateTime(waktu);
+    const petugas = document.getElementById("petugasOsis").value;
+    const catatan = document.getElementById("catatanTambahan").value.trim();
+    const checked = Array.from(document.querySelectorAll('input[name="pelanggaran"]:checked')).map(cb => cb.value);
+
+    if (terlambat && !checked.includes("Terlambat masuk gerbang")) {
+      checked.unshift("Terlambat masuk gerbang");
+    }
+
+    logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+    const record = {
+      id: Date.now(),
+      tanggal: todayIso,
+      waktu: waktu,
+      nis: selectedStudent.nis,
+      nama: selectedStudent.nama,
+      kelas: selectedStudent.kelas,
+      statusMasuk: terlambat ? "Terlambat" : "Hadir",
+      pelanggaran: checked,
+      catatan: catatan,
+      petugas: petugas
+    };
+
+    logs.unshift(record);
+    localStorage.setItem("educore_logs", JSON.stringify(logs));
+
+    document.querySelectorAll('input[name="pelanggaran"]').forEach(cb => cb.checked = false);
+    document.getElementById("catatanTambahan").value = "";
+    document.getElementById("manualNis").value = "";
+    selectedStudent = null;
+
+    document.getElementById("scanStatusBadge").className = "badge badge-success";
+    document.getElementById("scanStatusBadge").textContent = "Data Tersimpan";
+    document.getElementById("activeStudentBox").innerHTML = `<p style="font-size:13px; color:var(--success); font-weight:600;">Berhasil dicatat! Laporan kehadiran hari ini telah dikirim ke database operator.</p>`;
+
+    renderTodayRekap();
+  }
+
+  function renderTodayRekap() {
+    const todayIso = getTodayISO();
+    logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+
+    const todayLogs = logs.filter(item => item.tanggal === todayIso);
+
+    document.getElementById("todayTotal").textContent = todayLogs.length;
+    document.getElementById("todayOntime").textContent = todayLogs.filter(l => l.statusMasuk === "Hadir").length;
+    document.getElementById("todayLate").textContent = todayLogs.filter(l => l.statusMasuk === "Terlambat").length;
+    document.getElementById("todayViolation").textContent = todayLogs.filter(l => l.pelanggaran.length > 0).length;
+
+    const tbody = document.getElementById("todayTableBody");
+    if (todayLogs.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:24px;">Belum ada siswa yang dipindai di gerbang pada hari ini (${formatIndoDate(todayIso)}).</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = todayLogs.map(item => {
+      const hasViolation = item.pelanggaran.length > 0;
+      const pelanggaranHtml = hasViolation
+        ? item.pelanggaran.map(p => `<span class="badge badge-danger" style="margin:2px 2px 2px 0;">${p}</span>`).join("") +
+          (item.catatan ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">Catatan: ${item.catatan}</div>` : "")
+        : `<span style="color:var(--muted);">Tertib / Nihil</span>`;
+
+      return `
+        <tr>
+          <td><strong>${item.waktu}</strong></td>
+          <td><strong>${item.nama}</strong><br><span style="color:var(--muted);">${item.nis} • ${item.kelas}</span></td>
+          <td><span class="badge ${item.statusMasuk === 'Hadir' ? 'badge-success' : 'badge-warning'}">${item.statusMasuk}</span></td>
+          <td>${pelanggaranHtml}</td>
+          <td>${item.petugas}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function startScanner() {
+    if (typeof Html5Qrcode === "undefined") {
+      alert("Pustaka pemindai kamera belum termuat. Gunakan tombol Simulasi Scan.");
+      return;
+    }
+    html5QrCode = new Html5Qrcode("reader");
+    html5QrCode.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 200, height: 200 } },
+      (decodedText) => {
+        selectStudentForGate(decodedText.trim());
+      }
+    ).catch(() => {
+      alert("Kamera tidak dapat diakses. Periksa izin kamera Chrome atau gunakan Simulasi Scan.");
+    });
+  }
+
+  function stopScanner() {
+    if (html5QrCode) {
+      html5QrCode.stop().then(() => {
+        document.getElementById("reader").innerHTML = "Kamera dimatikan.";
+      }).catch(() => {});
+    }
+  }
+
+  updateClock();
+  renderQuickPills();
+  renderTodayRekap();
+</script>
+</body>
+</html>

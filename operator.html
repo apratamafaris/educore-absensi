@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCore — Dashboard Operator Sekolah</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #d2d2d7;
+      --primary: #0071e3;
+      --primary-hover: #005bb5;
+      --success: #1e8e3e;
+      --success-bg: #e6f4ea;
+      --warning: #b06000;
+      --warning-bg: #fef7e0;
+      --danger: #d93025;
+      --danger-bg: #fce8e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .role-pill {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .brand h1 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+    }
+
+    nav {
+      max-width: 1140px;
+      margin: 20px auto 0;
+      padding: 0 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 20px auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* KARTU LANYARD 85,6 x 54 mm */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+
+    .lanyard-wrapper {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lanyard-card {
+      width: 100%;
+      aspect-ratio: 85.6 / 54;
+      background: #ffffff;
+      border: 1.5px solid #1d1d1f;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .lanyard-top-bar {
+      background: #0071e3;
+      color: #ffffff;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lanyard-top-bar .app-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .lanyard-top-bar .school-label {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .lanyard-body {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      flex: 1;
+    }
+
+    .qr-frame {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .student-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .student-meta .tag-role {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .student-meta .st-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1d1d1f;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      word-wrap: break-word;
+    }
+
+    .student-meta .st-detail {
+      font-size: 11px;
+      color: #424245;
+      line-height: 1.4;
+    }
+
+    .lanyard-footer {
+      background: #f5f5f7;
+      border-top: 1px solid #e5e5ea;
+      padding: 4px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #6e6e73;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .size-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ARSIP & STATISTIK */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stat-card .num {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .stat-card .lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.5fr auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--bg);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      header, nav, .no-print, .card-actions {
+        display: none !important;
+      }
+      main {
+        max-width: 100%;
+        margin: 0;
+        padding: 8mm;
+      }
+      .section {
+        display: none !important;
+      }
+      #tab-kartu {
+        display: block !important;
+      }
+      .card {
+        border: none;
+        padding: 0;
+        margin: 0;
+      }
+      .qr-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6mm;
+      }
+      .lanyard-wrapper {
+        border: 1px dashed #888;
+        padding: 1mm;
+        border-radius: 0;
+        background: #fff;
+        page-break-inside: avoid;
+      }
+      .lanyard-card {
+        width: 85.6mm !important;
+        height: 54mm !important;
+        box-shadow: none;
+        border: 1px solid #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+<script>if(sessionStorage.getItem("educore_op")!=="1")document.documentElement.classList.add("locked");</script>
+<style>
+#gate{display:none}
+html.locked body>*:not(#gate){display:none!important}
+html.locked #gate{display:flex!important;position:fixed;inset:0;align-items:center;justify-content:center;background:#f5f5f7;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#gate form{background:#fff;border:1px solid #d2d2d7;border-radius:18px;padding:28px;width:280px;text-align:center;color:#1d1d1f}
+#gate input,#gate button{box-sizing:border-box;width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #d2d2d7;font-size:16px}
+#gate button{background:#0071e3;color:#fff;border:0;cursor:pointer}
+#gate a{display:block;margin-top:14px;color:#0071e3;font-size:13px}
+#gateMsg{color:#d70015;font-size:13px;min-height:16px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div id="gate"><form id="gateForm">
+<strong>Login Operator</strong>
+<input type="password" id="gatePass" placeholder="Password" inputmode="numeric" autocomplete="current-password" required autofocus>
+<button type="submit">Masuk</button>
+<p id="gateMsg" role="alert"></p>
+<a href="index.html">Kembali</a>
+</form></div>
+<script>
+document.getElementById("gateForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = document.getElementById("gatePass");
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (hex === "ef9fa5b774694c6a36cf478cd3a8c4e254e7d4bf3130fa99778297a95487712e") {
+    sessionStorage.setItem("educore_op", "1");
+    document.documentElement.classList.remove("locked");
+  } else {
+    document.getElementById("gateMsg").textContent = "Password salah.";
+    input.value = "";
+  }
+});
+</script>
+
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="role-pill">Operator Sekolah</span>
+      <div>
+        <h1>EduCore — Pusat Administrasi &amp; Data Induk</h1>
+        <span>Generator Kartu QR Lanyard &amp; Arsip Riwayat Absensi Jager OSIS</span>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm no-print" onclick="syncAll()">Segarkan Data</button>
+  </div>
+</header>
+
+<nav class="no-print">
+  <button class="tab-btn active" onclick="switchTab('kartu', this)">1. Generate Kartu QR Lanyard</button>
+  <button class="tab-btn" onclick="switchTab('arsip', this)">2. Arsip Rekapitulasi Jager</button>
+</nav>
+
+<main>
+  <!-- TAB 1: GENERATOR KARTU QR LANYARD -->
+  <section id="tab-kartu" class="section active">
+    <div class="card no-print">
+      <div class="card-title">Pengaturan Sekolah &amp; Tambah Data Induk Siswa</div>
+
+      <div class="form-group" style="max-width: 420px;">
+        <label for="schoolNameInput">Nama Sekolah pada Kartu Lanyard</label>
+        <input type="text" id="schoolNameInput" value="SMK HANDAYANI BANJARAN" oninput="updateSchoolName()" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 10px; align-items: end;">
+        <div>
+          <label for="newNis">NIS</label>
+          <input type="text" id="newNis" placeholder="242510080" />
+        </div>
+        <div>
+          <label for="newNama">Nama Lengkap Siswa</label>
+          <input type="text" id="newNama" placeholder="Nama lengkap siswa" />
+        </div>
+        <div>
+          <label for="newKelas">Kelas</label>
+          <input type="text" id="newKelas" placeholder="XII TKJ 1" />
+        </div>
+        <button class="btn btn-primary" onclick="addStudent()">Generate Kartu QR</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title no-print">
+        <div>
+          <span>Kartu Pelajar QR Lanyard — Standar CR80</span>
+          <span style="display:block; font-size:12px; font-weight:400; color:var(--muted);">Ukuran presisi 8,56 × 5,4 cm atau 85,6 × 54 mm siap cetak</span>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="window.print()">Cetak Semua Kartu ke PDF / Printer</button>
+      </div>
+      <div class="qr-grid" id="qrCardsContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ARSIP REKAPITULASI HISTORIS -->
+  <section id="tab-arsip" class="section">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="lbl">Total Siswa Induk</div>
+        <div class="num" id="statStudents">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">Total Log Tersimpan</div>
+        <div class="num" id="statTotalLogs">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">Riwayat Terlambat</div>
+        <div class="num" style="color: var(--warning);" id="statLateLogs">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">Temuan Pelanggaran Jager</div>
+        <div class="num" style="color: var(--danger);" id="statViolationLogs">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Arsip Riwayat Kehadiran &amp; Pelanggaran Jager OSIS</span>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-outline btn-sm" onclick="exportCsv()">Export CSV</button>
+          <button class="btn btn-danger btn-sm" onclick="resetDemoData()">Reset Data Demo</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div>
+          <label for="filterPeriod">Rentang Waktu</label>
+          <select id="filterPeriod" onchange="onPeriodChange()">
+            <option value="all">Semua Riwayat Tersimpan</option>
+            <option value="today">Hari Ini Saja</option>
+            <option value="custom">Pilih Tanggal Tertentu</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterDate">Tanggal Spesifik</label>
+          <input type="date" id="filterDate" disabled onchange="renderArchiveTable()" />
+        </div>
+        <div>
+          <label for="filterKeyword">Cari Nama Siswa, NIS, atau Kelas</label>
+          <input type="text" id="filterKeyword" placeholder="Ketik kata kunci..." oninput="renderArchiveTable()" />
+        </div>
+        <button class="btn btn-outline" onclick="clearFilters()">Reset Filter</button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal &amp; Jam</th>
+              <th>NIS &amp; Nama Siswa</th>
+              <th>Status Masuk</th>
+              <th>Temuan Pelanggaran Jager</th>
+              <th>Petugas Piket OSIS</th>
+            </tr>
+          </thead>
+          <tbody id="archiveTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const DEFAULT_STUDENTS = [
+    { nis: "242510062", nama: "Faris Alghazi Pratama", kelas: "XII TKJ 1" },
+    { nis: "242510073", nama: "Ocktavian Tri Fachrozan", kelas: "XII TKJ 1" }
+  ];
+
+  function getTodayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatIndoDate(isoStr) {
+    if (!isoStr) return "-";
+    const [y, m, d] = isoStr.split("-");
+    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    return `${parseInt(d, 10)} ${months[parseInt(m, 10) - 1]} ${y}`;
+  }
+
+  function initStorage() {
+    if (!localStorage.getItem("educore_students")) {
+      localStorage.setItem("educore_students", JSON.stringify(DEFAULT_STUDENTS));
+    }
+    if (!localStorage.getItem("educore_logs")) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+
+      const twoDaysAgo = new Date();
+      twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
+      const tStr = `${twoDaysAgo.getFullYear()}-${String(twoDaysAgo.getMonth() + 1).padStart(2, "0")}-${String(twoDaysAgo.getDate()).padStart(2, "0")}`;
+
+      const seedHistory = [
+        {
+          id: 1001,
+          tanggal: yStr,
+          waktu: "07:12:05",
+          nis: "242510073",
+          nama: "Ocktavian Tri Fachrozan",
+          kelas: "XII TKJ 1",
+          statusMasuk: "Terlambat",
+          pelanggaran: ["Terlambat masuk gerbang", "Tidak memakai helm di area parkir"],
+          catatan: "Motor diparkir tanpa helm",
+          petugas: "Faris Alghazi Pratama (XII TKJ 1)"
+        },
+        {
+          id: 1002,
+          tanggal: tStr,
+          waktu: "06:48:20",
+          nis: "242510062",
+          nama: "Faris Alghazi Pratama",
+          kelas: "XII TKJ 1",
+          statusMasuk: "Hadir",
+          pelanggaran: ["Atribut tidak lengkap"],
+          catatan: "Tidak memakai dasi saat apel pagi",
+          petugas: "Ocktavian Tri Fachrozan (XII TKJ 1)"
+        }
+      ];
+      localStorage.setItem("educore_logs", JSON.stringify(seedHistory));
+    }
+  }
+
+  initStorage();
+
+  let students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+  let logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+  let schoolName = localStorage.getItem("educore_school") || "SMK HANDAYANI BANJARAN";
+
+  document.getElementById("schoolNameInput").value = schoolName;
+
+  function syncAll() {
+    students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+    logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+    renderQrCards();
+    renderArchiveTable();
+  }
+
+  window.addEventListener("storage", syncAll);
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + tabId).classList.add("active");
+    btn.classList.add("active");
+
+    if (tabId === "kartu") renderQrCards();
+    if (tabId === "arsip") renderArchiveTable();
+  }
+
+  function updateSchoolName() {
+    schoolName = document.getElementById("schoolNameInput").value.trim() || "SMK HANDAYANI BANJARAN";
+    localStorage.setItem("educore_school", schoolName);
+    renderQrCards();
+  }
+
+  function addStudent() {
+    const nis = document.getElementById("newNis").value.trim();
+    const nama = document.getElementById("newNama").value.trim();
+    const kelas = document.getElementById("newKelas").value.trim();
+
+    if (!nis || !nama || !kelas) {
+      alert("Lengkapi NIS, Nama Lengkap, dan Kelas siswa.");
+      return;
+    }
+
+    students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+    if (students.some(s => s.nis === nis)) {
+      alert("NIS tersebut sudah terdaftar di data induk.");
+      return;
+    }
+
+    students.push({ nis, nama, kelas });
+    localStorage.setItem("educore_students", JSON.stringify(students));
+
+    document.getElementById("newNis").value = "";
+    document.getElementById("newNama").value = "";
+    document.getElementById("newKelas").value = "";
+
+    renderQrCards();
+    renderArchiveTable();
+  }
+
+  function deleteStudent(nis) {
+    if (!confirm("Hapus data siswa dengan NIS " + nis + "?")) return;
+    students = students.filter(s => s.nis !== nis);
+    localStorage.setItem("educore_students", JSON.stringify(students));
+    renderQrCards();
+    renderArchiveTable();
+  }
+
+  function renderQrCards() {
+    students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+    const container = document.getElementById("qrCardsContainer");
+    container.innerHTML = "";
+
+    students.forEach(s => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "lanyard-wrapper";
+      wrapper.innerHTML = `
+        <div class="lanyard-card">
+          <div class="lanyard-top-bar">
+            <span class="app-name">EDUCORE ID</span>
+            <span class="school-label">${schoolName}</span>
+          </div>
+          <div class="lanyard-body">
+            <div class="qr-frame" id="qr-${s.nis}"></div>
+            <div class="student-meta">
+              <div class="tag-role">Kartu Pelajar &amp; Absensi</div>
+              <div class="st-name">${s.nama}</div>
+              <div class="st-detail">
+                <div><strong>NIS:</strong> ${s.nis}</div>
+                <div><strong>Kelas:</strong> ${s.kelas}</div>
+              </div>
+            </div>
+          </div>
+          <div class="lanyard-footer">
+            <span>WAJIB DIPAKAI DI AREA SEKOLAH</span>
+            <span>85,6 × 54 mm</span>
+          </div>
+        </div>
+        <div class="card-actions no-print">
+          <span class="size-tag">8,56 × 5,4 cm • 300 DPI</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.nis}')">Hapus</button>
+            <button class="btn btn-primary btn-sm" onclick="downloadCardPng('${s.nis}')">Download PNG</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(wrapper);
+
+      const qrTarget = document.getElementById("qr-" + s.nis);
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrTarget, {
+          text: s.nis,
+          width: 84,
+          height: 84,
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        qrTarget.innerHTML = `<div style="font-size:11px; font-weight:700;">${s.nis}</div>`;
+      }
+    });
+  }
+
+  function downloadCardPng(nis) {
+    const student = students.find(s => s.nis === nis);
+    if (!student) return;
+
+    if (typeof QRCode === "undefined") {
+      alert("Pustaka generator QR belum termuat.");
+      return;
+    }
+
+    const tempDiv = document.createElement("div");
+    new QRCode(tempDiv, {
+      text: student.nis,
+      width: 360,
+      height: 360,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    const qrCanvas = tempDiv.querySelector("canvas");
+    if (!qrCanvas) return;
+
+    const W = 1011;
+    const H = 638;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "#0071e3";
+    ctx.fillRect(0, 0, W, 108);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px Helvetica, Arial, sans-serif";
+    ctx.fillText("EDUCORE ID", 42, 66);
+
+    ctx.font = "bold 24px Helvetica, Arial, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(schoolName.toUpperCase(), W - 42, 64);
+    ctx.textAlign = "left";
+
+    const qrBoxX = 44;
+    const qrBoxY = 148;
+    const qrBoxSize = 376;
+    ctx.strokeStyle = "#d2d2d7";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize);
+    ctx.drawImage(qrCanvas, qrBoxX + 18, qrBoxY + 18, 340, 340);
+
+    const textX = 462;
+    ctx.fillStyle = "#0071e3";
+    ctx.font = "bold 22px Helvetica, Arial, sans-serif";
+    ctx.fillText("KARTU PELAJAR & ABSENSI GERBANG", textX, 195);
+
+    ctx.fillStyle = "#1d1d1f";
+    ctx.font = "bold 42px Helvetica, Arial, sans-serif";
+    const maxTextWidth = W - textX - 42;
+    const words = student.nama.split(" ");
+    let line = "";
+    let currentY = 258;
+
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line + words[i] + " ";
+      if (ctx.measureText(testLine).width > maxTextWidth && i > 0) {
+        ctx.fillText(line.trim(), textX, currentY);
+        line = words[i] + " ";
+        currentY += 50;
+      } else {
+        line = testLine;
+      }
+    }
+    ctx.fillText(line.trim(), textX, currentY);
+
+    currentY += 62;
+    ctx.fillStyle = "#424245";
+    ctx.font = "bold 30px Helvetica, Arial, sans-serif";
+    ctx.fillText("NIS     : " + student.nis, textX, currentY);
+
+    currentY += 44;
+    ctx.fillText("Kelas  : " + student.kelas, textX, currentY);
+
+    ctx.fillStyle = "#f5f5f7";
+    ctx.fillRect(0, H - 64, W, 64);
+
+    ctx.strokeStyle = "#e5e5ea";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, H - 64);
+    ctx.lineTo(W, H - 64);
+    ctx.stroke();
+
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = "bold 20px Helvetica, Arial, sans-serif";
+    ctx.fillText("WAJIB DIGUNAKAN DENGAN LANYARD SAAT MEMASUKI GERBANG", 42, H - 24);
+
+    ctx.textAlign = "right";
+    ctx.fillText("85,6 × 54 mm", W - 42, H - 24);
+    ctx.textAlign = "left";
+
+    ctx.strokeStyle = "#1d1d1f";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, W - 4, H - 4);
+
+    const link = document.createElement("a");
+    const safeName = student.nama.replace(/[^a-zA-Z0-9]/g, "_");
+    link.download = `Kartu_EduCore_${student.nis}_${safeName}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  function onPeriodChange() {
+    const period = document.getElementById("filterPeriod").value;
+    const dateInput = document.getElementById("filterDate");
+    if (period === "custom") {
+      dateInput.disabled = false;
+      if (!dateInput.value) dateInput.value = getTodayISO();
+    } else {
+      dateInput.disabled = true;
+    }
+    renderArchiveTable();
+  }
+
+  function clearFilters() {
+    document.getElementById("filterPeriod").value = "all";
+    document.getElementById("filterDate").value = "";
+    document.getElementById("filterDate").disabled = true;
+    document.getElementById("filterKeyword").value = "";
+    renderArchiveTable();
+  }
+
+  function renderArchiveTable() {
+    students = JSON.parse(localStorage.getItem("educore_students")) || DEFAULT_STUDENTS;
+    logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+
+    document.getElementById("statStudents").textContent = students.length;
+    document.getElementById("statTotalLogs").textContent = logs.length;
+    document.getElementById("statLateLogs").textContent = logs.filter(l => l.statusMasuk === "Terlambat").length;
+    document.getElementById("statViolationLogs").textContent = logs.filter(l => l.pelanggaran.length > 0).length;
+
+    const period = document.getElementById("filterPeriod").value;
+    const customDate = document.getElementById("filterDate").value;
+    const keyword = document.getElementById("filterKeyword").value.trim().toLowerCase();
+    const todayIso = getTodayISO();
+
+    const filtered = logs.filter(item => {
+      if (period === "today" && item.tanggal !== todayIso) return false;
+      if (period === "custom" && customDate && item.tanggal !== customDate) return false;
+      if (keyword) {
+        const matchText = `${item.nis} ${item.nama} ${item.kelas} ${item.petugas}`.toLowerCase();
+        if (!matchText.includes(keyword)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("archiveTableBody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:24px;">Tidak ada data arsip yang sesuai dengan filter pencarian.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => {
+      const hasViolation = item.pelanggaran.length > 0;
+      const pelanggaranHtml = hasViolation
+        ? item.pelanggaran.map(p => `<span class="badge badge-danger" style="margin:2px 2px 2px 0;">${p}</span>`).join("") +
+          (item.catatan ? `<div style="font-size:12px; color:var(--muted); margin-top:4px;">Catatan: ${item.catatan}</div>` : "")
+        : `<span style="color:var(--muted);">Tertib / Nihil</span>`;
+
+      return `
+        <tr>
+          <td><strong>${formatIndoDate(item.tanggal)}</strong><br><span style="color:var(--muted);">${item.waktu} WIB</span></td>
+          <td><strong>${item.nama}</strong><br><span style="color:var(--muted);">${item.nis} • ${item.kelas}</span></td>
+          <td><span class="badge ${item.statusMasuk === 'Hadir' ? 'badge-success' : 'badge-warning'}">${item.statusMasuk}</span></td>
+          <td>${pelanggaranHtml}</td>
+          <td>${item.petugas}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function exportCsv() {
+    logs = JSON.parse(localStorage.getItem("educore_logs")) || [];
+    if (logs.length === 0) return alert("Belum ada data log untuk diekspor.");
+
+    const headers = ["Tanggal", "Waktu", "NIS", "Nama Siswa", "Kelas", "Status Masuk", "Pelanggaran", "Catatan", "Petugas OSIS"];
+    const rows = logs.map(l => [
+      l.tanggal,
+      l.waktu,
+      l.nis,
+      `"${l.nama}"`,
+      `"${l.kelas}"`,
+      l.statusMasuk,
+      `"${l.pelanggaran.join("; ") || "Nihil"}"`,
+      `"${l.catatan || "-"}"`,
+      `"${l.petugas}"`
+    ]);
+
+    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+    const link = document.createElement("a");
+    link.href = encodeURI(csvContent);
+    link.download = `Arsip_Absensi_EduCore_${getTodayISO()}.csv`;
+    link.click();
+  }
+
+  function resetDemoData() {
+    if (confirm("Hapus seluruh riwayat dan kembalikan data demo awal?")) {
+      localStorage.removeItem("educore_students");
+      localStorage.removeItem("educore_logs");
+      initStorage();
+      syncAll();
+    }
+  }
+
+  renderQrCards();
+  renderArchiveTable();
+</script>
+</body>
+</html>
